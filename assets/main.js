@@ -1,20 +1,23 @@
 /* ==========================================================
-   라임건축사사무소 공통 스크립트
+   라임 건축사사무소 (RHYME) 공통 스크립트
    ▶ 연락처/링크는 아래 SITE 값만 바꾸면 전 페이지에 반영됩니다.
    ========================================================== */
 const SITE = {
-  name: '라임건축사사무소',
+  name: '라임 건축사사무소',
+  en: 'RHYME Architecture & Engineering Design',
   ceo: '송현숙',
   tel: '031-846-0924',
-  mobile: '',                       // 운영시간 외 연락용 휴대폰 (있으면 입력)
-  address: '경기 양주시 부흥로 1530 2층 207호',
+  mobile: '010-8903-0924',
+  fax: '031-847-0924',
+  email: 'archi-rhyme@daum.net',
+  address: '경기도 양주시 부흥로 1530(남방동) 2층 207호',
   bizNo: '000-00-00000',            // ★ 사업자등록번호 입력
   kakao: '#',                       // ★ 카카오톡 채널 링크 (예: https://pf.kakao.com/_xxxx)
   blog: '#',                        // ★ 네이버 블로그 링크
   youtube: '#',                     // ★ 유튜브 채널 링크
   instagram: '#',                   // ★ 인스타그램 링크
   naverPlace: 'https://map.naver.com/p/entry/place/2061911494',
-  formEndpoint: '',                 // ★ 상담폼 접수 주소 (Formspree, 구글 Apps Script 등). 비어 있으면 데모 모드
+  formEndpoint: '',                 // 상담폼 접수 주소 (Formspree 등). 비어 있으면 메일 앱으로 archi-rhyme@daum.net 에 보냄
   legalStart: '2026-12-17',         // 특정건축물 정리법 신고 시작일
   legalEnd: '2028-06-16'            // 신고 마감일
 };
@@ -30,6 +33,8 @@ const NAV = [
   { t:'상담 신청', h:'contact.html' }
 ];
 
+const LOGO = '<svg class="logo-ic" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M7 30 L43 5.5 L94 24.5 L93.5 26.8 L60.5 15.5 L25.6 37.5 L25.4 95.6 L7 85.6 Z M64 40 L87 48 L87 86 L68 78 L68 44 Z"/></svg><span class="logo-ko">라임</span><span class="logo-txt"><small>Architecture &amp; Engineering Design</small><b>건축사사무소</b></span>';
+
 const here = location.pathname.split('/').pop() || 'index.html';
 
 function header(){
@@ -39,7 +44,7 @@ function header(){
     return `<li><a href="${n.h}"${on}>${n.t}</a>${sub}</li>`;
   }).join('');
   return `<header class="site"><div class="wrap hd">
-    <a href="index.html" class="logo" aria-label="${SITE.name} 홈"><div class="logo-mark"><span></span></div><div class="logo-txt"><b>LIME</b><small>${SITE.name}</small></div></a>
+    <a href="index.html" class="logo" aria-label="${SITE.name} 홈">${LOGO}</a>
     <nav class="gnb" id="gnb" aria-label="주 메뉴"><ul>${items}</ul></nav>
     <a class="hd-tel" href="tel:${SITE.tel}">☎ ${SITE.tel}</a>
     <button class="menu-btn" aria-label="메뉴 열기" onclick="document.getElementById('gnb').classList.toggle('open')">☰</button>
@@ -48,8 +53,10 @@ function header(){
 
 function footer(){
   return `<footer class="site"><div class="wrap">
+    <a href="index.html" class="ft-logo" aria-label="${SITE.name}">${LOGO}</a>
     <div class="ft-top">
-      <div><b>${SITE.name}</b> · ${SITE.address} · 대표 건축사 ${SITE.ceo} · 사업자등록번호 ${SITE.bizNo}</div>
+      <div><b>${SITE.name}</b> (${SITE.en}) · ${SITE.address} · 대표 건축사 ${SITE.ceo} · 사업자등록번호 ${SITE.bizNo}<br>
+      TEL ${SITE.tel} · FAX ${SITE.fax} · HP ${SITE.mobile} · <a href="mailto:${SITE.email}">${SITE.email}</a></div>
       <a href="tel:${SITE.tel}"><b>전화 상담 ${SITE.tel}</b></a>
     </div>
     <nav class="ft-nav" aria-label="사이트 메뉴">${NAV.map(n=>`<a href="${n.h}">${n.t}</a>`).join('')}<a href="index.html#faq">자주 묻는 질문</a></nav>
@@ -80,7 +87,7 @@ document.querySelectorAll('.js-status').forEach(el=>{
   const open = d>=1 && d<=5 && h>=9 && h<18;
   el.innerHTML = open
     ? `지금은 상담 가능 시간입니다. <a href="tel:${SITE.tel}">${SITE.tel}</a>로 바로 전화 주세요.`
-    : `지금은 운영시간(평일 09:00~18:00)이 아닙니다. 카카오톡이나 상담 신청을 남겨 주시면 운영시간에 바로 연락드립니다.`;
+    : `지금은 운영시간(평일 09:00~18:00)이 아닙니다. 상담 신청을 남겨 두시거나, 급하신 분은 <a href="tel:${SITE.mobile}">${SITE.mobile}</a>로 연락 주세요.`;
 });
 
 /* 양성화 특별법 D-day */
@@ -117,7 +124,13 @@ document.querySelectorAll('form.js-form').forEach(form=>{
       try{ await fetch(SITE.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}); }
       catch(err){ msg.textContent='전송 중 문제가 생겼습니다. 전화('+SITE.tel+')로 연락 주세요.'; return; }
     }
-    msg.textContent = SITE.formEndpoint ? '상담 신청이 접수되었습니다. 운영시간 내에 연락드리겠습니다.' : '[데모] 접수 기능 연결 전입니다. 지금은 전화('+SITE.tel+')로 연락 주세요.';
+    if(!SITE.formEndpoint){
+      const body=['성함: '+(data.name||''),'연락처: '+(data.phone||''),'주소: '+(data.address||''),'상담 분야: '+(data.type||''),'연락 희망 시간: '+(data.time||''),'','문의 내용:',data.message||''].join('\n');
+      location.href='mailto:'+SITE.email+'?subject='+encodeURIComponent('[홈페이지 상담 신청] '+(data.type||'')+' - '+(data.name||''))+'&body='+encodeURIComponent(body);
+      msg.textContent='메일 앱이 열리면 그대로 보내 주세요. 메일이 열리지 않으면 '+SITE.tel+' 또는 '+SITE.email+'로 연락 주세요.';
+      return;
+    }
+    msg.textContent = '상담 신청이 접수되었습니다. 운영시간 내에 연락드리겠습니다.';
     form.reset();
   });
 });
