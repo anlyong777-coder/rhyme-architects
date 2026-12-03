@@ -11,7 +11,7 @@ const SITE = {
   fax: '031-847-0924',
   email: 'archi-rhyme@daum.net',
   address: '경기도 양주시 부흥로 1530(남방동) 2층 207호',
-  bizNo: '000-00-00000',            // ★ 사업자등록번호 입력
+  bizNo: '401-41-00507',
   kakao: '#',                       // ★ 카카오톡 채널 링크 (예: https://pf.kakao.com/_xxxx)
   blog: '#',                        // ★ 네이버 블로그 링크
   youtube: '#',                     // ★ 유튜브 채널 링크

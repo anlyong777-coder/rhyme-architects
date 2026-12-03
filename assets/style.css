@@ -172,6 +172,7 @@ nav.gnb .sub a:hover{background:var(--sage);color:var(--green)}
 .about .sign b{font-size:22px;color:var(--ink);margin-left:6px}
 .creds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
 .creds li{background:var(--beige);border-radius:12px;padding:14px 16px;font-size:14px}
+.bg-beige .creds li{background:#fff}
 .creds li b{display:block;color:var(--green);font-size:13px}
 
 /* reviews */
@@ -304,6 +305,7 @@ footer.site{background:#0f1b2e;color:#a9b3c2;font-size:13px;padding:40px 0 34px}
 .rv-up{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .rv-up.in{opacity:1;transform:none}
 
+@media(max-width:960px){.act-grid{grid-template-columns:1fr !important}.tbl th{white-space:normal;width:38%}}
 @media(max-width:600px){.why-grid{grid-template-columns:1fr}.why{padding:22px}.crit{grid-template-columns:1fr}}
 @media(max-width:1280px){nav.gnb>ul{gap:16px}nav.gnb>ul>li>a{font-size:14px}.hd-tel{padding:9px 14px;font-size:14px}}
 @media(max-width:1180px){
